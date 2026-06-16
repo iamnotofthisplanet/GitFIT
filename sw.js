@@ -1,19 +1,11 @@
 /* GitFIT service worker — offline-first app shell. */
-const CACHE = 'gitfit-v1';
+const CACHE = 'gitfit-v2';
 const ASSETS = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './css/styles.css',
-  './js/icons.js',
-  './js/storage.js',
-  './js/exercises.js',
-  './js/engine.js',
-  './js/charts.js',
-  './js/effects.js',
-  './js/ui.js',
-  './js/app.js',
-  './icons/icon.svg',
+  './', './index.html', './manifest.webmanifest', './css/styles.css',
+  './js/icons.js', './js/programs.js', './js/exercises.js', './js/meals.js',
+  './js/storage.js', './js/engine.js', './js/charts.js', './js/effects.js',
+  './js/ui.js', './js/app.js',
+  './fonts/inter.woff2', './fonts/grotesk.woff2', './icons/icon.svg',
 ];
 
 self.addEventListener('install', (e) => {

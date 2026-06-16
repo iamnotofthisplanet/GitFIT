@@ -1,0 +1,86 @@
+/* Meal idea library. The engine assembles a daily plan that approximates the
+   user's calorie + protein targets. veg:true = vegetarian-friendly. */
+window.GF = window.GF || {};
+
+GF.MEALS = [
+  /* -------- BREAKFAST -------- */
+  { id: 'b_parfait', name: 'Greek Yogurt Protein Parfait', type: 'breakfast', kcal: 350, protein: 30, veg: true,
+    items: ['1.5 cup Greek yogurt', 'Berries', 'Granola', 'Drizzle of honey'], tip: 'Use 0% fat yogurt to keep protein high and calories low.' },
+  { id: 'b_scramble', name: 'Veggie Egg Scramble + Toast', type: 'breakfast', kcal: 400, protein: 28, veg: true,
+    items: ['3 eggs', 'Spinach & peppers', 'Whole-grain toast'], tip: 'Add a slice of low-fat cheese for extra protein.' },
+  { id: 'b_oats', name: 'Protein Oats + Banana & PB', type: 'breakfast', kcal: 450, protein: 30, veg: true,
+    items: ['Oats', '1 scoop whey', 'Banana', '1 tbsp peanut butter'], tip: 'Stir the whey in after cooking so it stays creamy.' },
+  { id: 'b_wrap', name: 'Turkey & Egg Breakfast Wrap', type: 'breakfast', kcal: 420, protein: 35, veg: false,
+    items: ['Whole-wheat tortilla', '2 eggs', 'Turkey sausage', 'Salsa'], tip: 'Prep a few and freeze for grab-and-go mornings.' },
+  { id: 'b_smoothie', name: 'Berry Protein Smoothie', type: 'breakfast', kcal: 320, protein: 35, veg: true,
+    items: ['1 scoop whey', 'Frozen berries', 'Spinach', 'Almond milk'], tip: 'Add ice and a tbsp of oats to make it more filling.' },
+  { id: 'b_cottage', name: 'Cottage Cheese Bowl', type: 'breakfast', kcal: 360, protein: 32, veg: true,
+    items: ['1 cup cottage cheese', 'Pineapple or berries', 'Granola'], tip: 'Cottage cheese is a slow-digesting protein powerhouse.' },
+  { id: 'b_avotoast', name: 'Avocado Toast + 2 Eggs', type: 'breakfast', kcal: 430, protein: 22, veg: true,
+    items: ['2 slices sourdough', '½ avocado', '2 eggs', 'Chili flakes'], tip: 'Poach or fry the eggs in a non-stick pan to save calories.' },
+  { id: 'b_pancakes', name: 'Protein Pancakes', type: 'breakfast', kcal: 440, protein: 34, veg: true,
+    items: ['Protein pancake mix', 'Greek yogurt', 'Berries'], tip: 'Top with sugar-free syrup to keep it lean.' },
+
+  /* -------- LUNCH -------- */
+  { id: 'l_burritobowl', name: 'Chicken Burrito Bowl', type: 'lunch', kcal: 600, protein: 45, veg: false,
+    items: ['Grilled chicken', 'Rice & black beans', 'Salsa, corn, greens'], tip: 'Go easy on cheese & sour cream to keep it lean.' },
+  { id: 'l_tuna', name: 'Tuna & White Bean Salad', type: 'lunch', kcal: 480, protein: 40, veg: false,
+    items: ['Canned tuna', 'White beans', 'Greens & olive oil'], tip: 'Cheap, fast, and loaded with protein and fiber.' },
+  { id: 'l_turkey', name: 'Turkey Sandwich + Side Salad', type: 'lunch', kcal: 520, protein: 38, veg: false,
+    items: ['Whole-grain bread', 'Turkey breast', 'Veg & mustard', 'Side salad'], tip: 'Pile on the veggies for volume without the calories.' },
+  { id: 'l_caesar', name: 'Chicken Caesar Wrap', type: 'lunch', kcal: 560, protein: 42, veg: false,
+    items: ['Grilled chicken', 'Romaine', 'Light Caesar', 'Whole-wheat wrap'], tip: 'Use Greek-yogurt Caesar dressing to cut fat.' },
+  { id: 'l_poke', name: 'Salmon Poke Bowl', type: 'lunch', kcal: 580, protein: 38, veg: false,
+    items: ['Salmon or tuna', 'Rice', 'Edamame, cucumber, seaweed'], tip: 'Omega-3s plus protein — great for recovery.' },
+  { id: 'l_lentil', name: 'Lentil & Quinoa Power Bowl', type: 'lunch', kcal: 520, protein: 24, veg: true,
+    items: ['Lentils', 'Quinoa', 'Roasted veg', 'Tahini'], tip: 'Add a boiled egg or feta to push the protein up.' },
+  { id: 'l_beefstir', name: 'Beef & Rice Stir-Fry', type: 'lunch', kcal: 620, protein: 42, veg: false,
+    items: ['Lean beef strips', 'Rice', 'Mixed stir-fry veg'], tip: 'Use a light soy-garlic sauce instead of sugary ones.' },
+  { id: 'l_chxsweet', name: 'Chicken + Sweet Potato + Greens', type: 'lunch', kcal: 540, protein: 45, veg: false,
+    items: ['Grilled chicken breast', 'Roasted sweet potato', 'Greens'], tip: 'The classic lean-muscle plate. Simple and effective.' },
+  { id: 'l_tofu', name: 'Tofu Veggie Rice Bowl', type: 'lunch', kcal: 500, protein: 28, veg: true,
+    items: ['Crispy tofu', 'Brown rice', 'Veg & teriyaki'], tip: 'Press the tofu first so it crisps up nicely.' },
+
+  /* -------- DINNER -------- */
+  { id: 'd_salmon', name: 'Baked Salmon + Rice + Broccoli', type: 'dinner', kcal: 600, protein: 42, veg: false,
+    items: ['Salmon fillet', 'Rice', 'Roasted broccoli'], tip: 'Bake at high heat for crispy edges and easy cleanup.' },
+  { id: 'd_fajitas', name: 'Chicken Fajitas', type: 'dinner', kcal: 560, protein: 45, veg: false,
+    items: ['Chicken strips', 'Peppers & onions', '2 tortillas'], tip: 'Load the peppers — fiber keeps you full.' },
+  { id: 'd_chili', name: 'Lean Beef Chili', type: 'dinner', kcal: 540, protein: 40, veg: false,
+    items: ['Lean ground beef', 'Beans & tomato', 'Spices'], tip: 'Batch-cook a big pot for easy high-protein meals all week.' },
+  { id: 'd_shrimp', name: 'Shrimp Pasta Primavera', type: 'dinner', kcal: 580, protein: 38, veg: false,
+    items: ['Shrimp', 'Whole-wheat pasta', 'Veg & light sauce'], tip: 'Shrimp cooks in 3 minutes — weeknight friendly.' },
+  { id: 'd_meatballs', name: 'Turkey Meatballs + Zoodles', type: 'dinner', kcal: 480, protein: 42, veg: false,
+    items: ['Turkey meatballs', 'Zucchini noodles', 'Marinara'], tip: 'Zoodles slash the calories vs pasta, big protein stays.' },
+  { id: 'd_steak', name: 'Steak + Potato + Asparagus', type: 'dinner', kcal: 640, protein: 46, veg: false,
+    items: ['Lean sirloin', 'Baked potato', 'Asparagus'], tip: 'A leaner cut like sirloin keeps it muscle-friendly.' },
+  { id: 'd_curry', name: 'Chickpea Curry + Rice', type: 'dinner', kcal: 560, protein: 22, veg: true,
+    items: ['Chickpeas', 'Tomato-coconut sauce', 'Rice'], tip: 'Stir in Greek yogurt at the end for protein and creaminess.' },
+  { id: 'd_codtacos', name: 'Cod Tacos + Slaw', type: 'dinner', kcal: 500, protein: 38, veg: false,
+    items: ['Baked cod', 'Cabbage slaw', '2 corn tortillas'], tip: 'White fish is ultra-lean — great for a cut.' },
+  { id: 'd_tofustir', name: 'Tofu Stir-Fry + Noodles', type: 'dinner', kcal: 520, protein: 26, veg: true,
+    items: ['Firm tofu', 'Rice noodles', 'Stir-fry veg'], tip: 'Edamame on the side bumps the protein nicely.' },
+
+  /* -------- SNACKS -------- */
+  { id: 's_shake', name: 'Protein Shake', type: 'snack', kcal: 180, protein: 30, veg: true,
+    items: ['1 scoop whey', 'Water or milk'], tip: 'The easiest way to close a protein gap fast.' },
+  { id: 's_applepb', name: 'Apple + Peanut Butter', type: 'snack', kcal: 250, protein: 8, veg: true,
+    items: ['Apple', '1 tbsp peanut butter'], tip: 'Fiber + healthy fat to bridge between meals.' },
+  { id: 's_jerky', name: 'Beef Jerky + Fruit', type: 'snack', kcal: 220, protein: 22, veg: false,
+    items: ['Beef jerky', 'A piece of fruit'], tip: 'Portable, shelf-stable, high protein.' },
+  { id: 's_yogurt', name: 'Greek Yogurt + Honey', type: 'snack', kcal: 180, protein: 18, veg: true,
+    items: ['Greek yogurt', 'Honey', 'Cinnamon'], tip: 'A creamy, sweet-tooth fix that actually helps you.' },
+  { id: 's_cottage', name: 'Cottage Cheese + Pineapple', type: 'snack', kcal: 200, protein: 24, veg: true,
+    items: ['Cottage cheese', 'Pineapple'], tip: 'Slow protein — perfect before bed.' },
+  { id: 's_bar', name: 'Protein Bar', type: 'snack', kcal: 220, protein: 20, veg: true,
+    items: ['Quality protein bar'], tip: 'Keep one in your gym bag for the post-workout window.' },
+  { id: 's_hummus', name: 'Hummus + Veggies & Pita', type: 'snack', kcal: 260, protein: 10, veg: true,
+    items: ['Hummus', 'Carrots & cucumber', 'Mini pita'], tip: 'Great crunchy snack with fiber and healthy fats.' },
+  { id: 's_eggs', name: 'Hard-Boiled Eggs + Almonds', type: 'snack', kcal: 280, protein: 18, veg: true,
+    items: ['2 eggs', 'Small handful almonds'], tip: 'Boil a batch on Sunday for the week.' },
+  { id: 's_edamame', name: 'Edamame', type: 'snack', kcal: 190, protein: 17, veg: true,
+    items: ['Steamed edamame', 'Sea salt'], tip: 'A rare plant snack that’s genuinely high in protein.' },
+];
+
+GF.MEALS_BY_TYPE = GF.MEALS.reduce((m, x) => { (m[x.type] = m[x.type] || []).push(x); return m; }, {});
+GF.mealById = GF.MEALS.reduce((m, x) => ((m[x.id] = x), m), {});
